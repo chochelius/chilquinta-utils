@@ -1,13 +1,1115 @@
-MARLENE PAOLA SERVIERI DALY, 15 min
+<!DOCTYPE html>
+<html lang="es">
 
-tienes una glosa de gi abierta al bo, tienes ? no encontre
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Glosas OSF v1.6</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+        .form-container {
+            width: 100%;
+            max-width: 760px;
+        }
+        #glosaGenerada {
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            font-size: 0.9rem;
+            background-color: #f8f9fa;
+            text-transform: uppercase;
+        }
+        kbd {
+            font-size: 0.75rem;
+            padding: 2px 6px;
+        }
+        .carta-sec-box {
+            background-color: #fff8e6;
+            border-left: 4px solid #dc3545;
+        }
+        .campo-pendiente {
+            border-color: #ea868f !important;
+            background-color: #fffafa;
+        }
+        .campo-pendiente:focus {
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15) !important;
+        }
+        .campo-completo {
+            border-color: #198754 !important;
+        }
+        .campo-completo:focus {
+            box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.15) !important;
+        }
+    </style>
+</head>
 
-You, 14 min
+<body class="min-vh-100 d-flex align-items-center justify-content-center py-4 px-3">
 
-depende de qué trámite, gestión electrodependiente está, pago no abonado está, pago erroneo está
+    <div class="form-container card shadow-sm border-0">
+        <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Generador de glosas OSF</h5>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" id="btnToggleCarta" class="btn btn-sm btn-outline-light">
+                    Carta SEC
+                </button>
+                <span id="appVersion" class="badge bg-light text-primary fw-semibold">v1.6</span>
+            </div>
+        </div>
 
-son todas gi abierta al bo
+        <div class="card-body p-4">
+            <form id="glosaForm" autocomplete="off">
+                <!-- Filtro rápido de glosas -->
+                <div class="mb-3">
+                    <label for="filtroGlosa" class="form-label fw-semibold small mb-1">Filtro rápido de glosas</label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-white">Buscar</span>
+                        <input type="text" id="filtroGlosa" class="form-control" placeholder="Ej: BO, lectura, financiación, electro, queja, reconexión, retiro...">
+                        <button type="button" id="btnLimpiarFiltro" class="btn btn-outline-secondary" title="Limpiar filtro">✕</button>
+                    </div>
+                </div>
 
-MARLENE PAOLA SERVIERI DALY, 13 min
+                <!-- 1. Selección de glosa principal y secundaria -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-7">
+                        <label for="tipoGlosa" class="form-label fw-semibold">1. Glosa Principal (OSF)</label>
+                        <select id="tipoGlosa" class="form-select">
+                            <optgroup label="1. Gestión de Interacción (GI)">
+                                <option value="gi_estandar">A. GI Estándar (Atención General)</option>
+                                <option value="gi_bo_generica">B. GI Abierta al Back Office (BO) — Genérica</option>
+                                <option value="gi_cupones">C. Emisión de Cupones de Pago</option>
+                                <option value="gi_lectura">D. Ingreso de Lectura Aportada (PELAP)</option>
+                                <option value="gi_financiacion">E. Ingreso de Financiación / Convenio de Deuda</option>
+                                <option value="gi_anulacion_fin">F. Anulación de Financiación / Convenio</option>
+                                <option value="gi_reconexiones">G. Reconexiones por Pago Vencidas (&gt;24 hrs)</option>
+                                <option value="gi_tramites_admin">H. Cambio de Dirección / Titular / Trámites Admin.</option>
+                                <option value="gi_regularizacion_retiro">I. Regularización de Retiros de Servicio (Retiro Definitivo)</option>
+                                <option value="gi_ed_nuevo">J. Registro Electrodependiente NO Registrado</option>
+                                <option value="gi_ed_emergencia">K. Emergencia / Cliente Electrodependiente (GI Abierta)</option>
+                                <option value="gi_ed_fallecido">L1. Electrodependiente — Paciente Fallecido</option>
+                                <option value="gi_ed_domicilio">L2. Electrodependiente — Cambio de Domicilio</option>
+                                <option value="gi_ed_alta">L3. Electrodependiente — Alta Médica / Ya no es ED</option>
+                                <option value="gi_at_paso1">M1. Desconexión Programada AT — Paso 1 (Solicitud)</option>
+                                <option value="gi_at_paso2">M2. Desconexión Programada AT — Paso 2 (Recepción)</option>
+                                <option value="gi_pago_no_abonado">N1. Pago No Abonado (Supera 72 hrs)</option>
+                                <option value="gi_pago_erroneo">N2. Pago Erróneo / Traslado de Pago</option>
+                            </optgroup>
+                            <optgroup label="2. Daño Individual (DI / Emergencia)">
+                                <option value="di_estandar">A. Daño Individual Estándar (Emergencia General)</option>
+                                <option value="di_prioridad1">B. Emergencia Crítica / Escalamiento Prioridad 1</option>
+                                <option value="di_ed_sin_asistencia">C. DI Electrodependiente — Sin Asistencia (Causal 184)</option>
+                                <option value="di_ed_con_asistencia">D. DI Electrodependiente — Con Asistencia (2 DI)</option>
+                                <option value="di_ed_recarga">E. Asistencia y Recarga Combustible/Gas/Batería (3769)</option>
+                            </optgroup>
+                            <optgroup label="3. Reclamos, Quejas y Recurso de Reposición (SEC)">
+                                <option value="rec_error_lectura">A. Reclamo por Cargos — Error de Lectura en Terreno (3502)</option>
+                                <option value="rec_estimacion">B. Reclamo por Cargos — Estimación de Lectura (3503)</option>
+                                <option value="rec_cobro_excesivo">C. Reclamo por Cargos — Aumento Facturación / Cobro Excesivo</option>
+                                <option value="rec_queja">D. Registro de Queja — Calidad, Artefactos, Cortes o Plazos</option>
+                                <option value="rec_recurso_reposicion">E. Recurso de Reposición (RR) — Disconformidad Respuesta Previa</option>
+                            </optgroup>
+                        </select>
+                    </div>
 
-una generica no mas, que diga bo primero, motivo nombre fono correo, por ejemplo cuando piden que les llegue la resolucion de una queja/reclamo al correo
+                    <div class="col-md-5">
+                        <label for="tipoSecundaria" class="form-label fw-semibold">2. Glosa Secundaria (Bajo guiones)</label>
+                        <select id="tipoSecundaria" class="form-select">
+                            <option value="ninguna">Sin glosa secundaria</option>
+                            <option value="sec_reconexiones">Ficha: Reconexiones</option>
+                            <option value="sec_anular_fin">Ficha: Anular Financiación</option>
+                            <option value="sec_prioridad1">Ficha: Prioridades 1</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Caso de aplicación y reglas operativas -->
+                <div id="casoAplicacion" class="alert alert-info py-2 px-3 small mb-3"></div>
+
+                <!-- Script de lectura obligatoria: Carta de Confirmación de Reclamos -->
+                <div id="bloqueCartaSec" class="carta-sec-box rounded p-3 mb-3 d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="fw-bold text-danger small text-uppercase">
+                            Lectura obligatoria al cliente — Carta de Confirmación de Reclamos (SEC)
+                        </span>
+                        <span class="badge bg-danger">Leer textual</span>
+                    </div>
+                    <p id="textoCartaSec" class="mb-0 small text-dark"></p>
+                </div>
+
+                <!-- 2. Campos dinámicos principales -->
+                <div id="camposDinamicos" class="row g-3 mb-3"></div>
+
+                <!-- 3. Campos adicionales exclusivos de la glosa secundaria -->
+                <div id="bloqueSecundario" class="d-none">
+                    <div class="text-muted small fw-semibold border-top pt-2 mb-2">
+                        Datos adicionales para glosa secundaria / derivación
+                    </div>
+                    <div id="camposSecundarios" class="row g-3 mb-3"></div>
+                </div>
+
+                <hr class="my-3">
+
+                <!-- 4. Vista previa de la glosa generada -->
+                <div class="mb-3">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                        <label for="glosaGenerada" class="form-label fw-semibold mb-0">Glosa resultante (MAYÚSCULAS)</label>
+                        <span class="text-muted small">
+                            Atajos: <kbd class="bg-dark text-white">Enter</kbd> en último campo o
+                            <kbd class="bg-dark text-white">Ctrl</kbd> + <kbd class="bg-dark text-white">Shift</kbd> + <kbd class="bg-dark text-white">C</kbd>
+                        </span>
+                    </div>
+                    <textarea id="glosaGenerada" class="form-control" rows="3"></textarea>
+                </div>
+
+                <!-- 5. Botones de acción -->
+                <div class="d-flex gap-2 justify-content-end">
+                    <button type="button" id="btnLimpiar" class="btn btn-outline-secondary">
+                        Limpiar datos
+                    </button>
+                    <button type="button" id="btnCopiar" class="btn btn-primary px-4">
+                        Copiar glosa
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const OPCIONES_COBRO = [
+            "SIN COBRO",
+            "INFORMADO AT $ 34.000 + MATERIALES",
+            "INFORMADO BT $19500+MATERIAL"
+        ];
+
+        const OPCIONES_CUPONES = [
+            "CUPÓN PARCIAL (ABONO)",
+            "CUPÓN 3ER SALDO",
+            "CUPÓN SALDO TOTAL",
+            "SALDO ANTERIOR",
+            "CUOTA CONVENIO"
+        ];
+
+        const CAUSALES_RECLAMO_CARGOS = [
+            "AUMENTO EN FACTURACIÓN DE ENERGÍA (CAUSAL 3348)",
+            "CONSUMO ADICIONAL DE INVIERNO (CAUSAL 3500)",
+            "COBRO EN ATENCIÓN DE EMERGENCIA (CAUSAL 3349)",
+            "FACTURACIÓN DE NETBILLING (CAUSAL 3619)",
+            "COBRO DE CONSUMO NO REGISTRADO - CNR (CAUSAL 3347)"
+        ];
+
+        const CAUSALES_QUEJA = [
+            "ARTEFACTOS DAÑADOS POR PROBLEMAS DE SUMINISTRO (CAUSAL 3370)",
+            "CORTES REITERADOS DE SUMINISTRO (CAUSAL 3370)",
+            "PÉRDIDA DE ALIMENTOS Y/O MEDICINAS (CAUSAL 3371)",
+            "DEMORA EN CONSTRUCCIÓN / INSTALACIÓN DE EMPALME (CAUSAL 3508)",
+            "CORTE ERRÓNEO DE SUMINISTRO (CAUSAL 3382)",
+            "FALTA DE MANTENCIÓN EQUIPOS Y REDES / EMPALME LINARES-PARRAL (CAUSAL 3394)",
+            "FALTA DE PODA O ROCE (CAUSAL 3397)",
+            "NO TOMA DE LECTURA EN TERRENO (CAUSAL 3387)",
+            "NO RECEPCIÓN DE BOLETA/FACTURA FÍSICA (CAUSAL 3389)",
+            "NO RECEPCIÓN DE BOLETA/FACTURA ELECTRÓNICA (CAUSAL 3388)",
+            "PROBLEMA DE ATENCIÓN PERSONAL DE TERRENO (CAUSAL 3406)",
+            "PROBLEMA DE ATENCIÓN CALL CENTER (CAUSAL 3404)",
+            "PAGO NO ABONADO >72 HRS CON SERVICIO CONECTADO - DENUNCIA COMERCIAL (CAUSAL 3410)"
+        ];
+
+        const SEPARADOR_GLOSAS = "----------------------------------";
+
+        // Memoria de sesión para conservar datos compartidos al cambiar de glosa
+        const datosSesion = {};
+
+        function obtenerEjecutivoPersistente() {
+            return localStorage.getItem("osf_ejecutivo") || localStorage.getItem("osf_firma") || "";
+        }
+
+        function guardarEjecutivoPersistente(valor) {
+            localStorage.setItem("osf_ejecutivo", valor);
+        }
+
+        function formatRut(rut) {
+            const valor = rut.replace(/[^0-9kK]/g, "").toUpperCase();
+            if (valor.length < 2) return valor;
+            const cuerpo = valor.slice(0, -1);
+            const dv = valor.slice(-1);
+            return cuerpo.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "-" + dv;
+        }
+
+        function normalizarTexto(texto) {
+            return texto
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        const GLOSAS = {
+            gi_estandar: {
+                caso: "GI Cerrada — Atención informativa general o consultas resueltas en línea durante la interacción.",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "motivo", shareKey: "motivo", label: "Motivo del llamado", placeholder: "Ej: Consulta saldo y fecha de vencimiento", col: "col-12" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma EAC", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `${v.motivo} // ${v.firma} // ${v.idLlamado}`
+            },
+            gi_bo_generica: {
+                caso: "GI Abierta al Back Office (BO) — Derivación genérica para solicitudes sin tipificación específica (ej. envío de resolución de queja/reclamo al correo del cliente).",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "motivo", shareKey: "motivo", label: "Motivo / Solicitud al BO", placeholder: "Ej: Solicita envío de resolución de reclamo N° 102938475 al correo", col: "col-12" },
+                    { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juana Perez", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
+                    { id: "correo", shareKey: "correo", label: "Correo cliente (o indicar NO TIENE CORREO)", placeholder: "Ej: juanaperez@correo.cl / NO TIENE CORREO", col: "col-12" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma EAC", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `BO / ${v.motivo} / ${v.nombre} / ${v.fono} / ${v.correo} / ${v.firma} / ${v.idLlamado}`
+            },
+            gi_cupones: {
+                caso: "GI Cerrada — Emisión de cupón de pago en nivel Contrato (Impresión de Pagos Parciales / Anticipados).",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juana Perez", col: "col-md-6" },
+                    {
+                        id: "tipoCupon",
+                        shareKey: "tipoCupon",
+                        label: "Tipo de cupón emitido",
+                        type: "select",
+                        options: OPCIONES_CUPONES,
+                        col: "col-md-6"
+                    },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma / Atte.", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `${v.nombre} // CUPONES (${v.tipoCupon}) // ATTE. ${v.firma} // ${v.idLlamado}`
+            },
+            gi_lectura: {
+                caso: "GI Cerrada (PELAP) — Registro de lectura del medidor informada por el cliente antes de la facturación (validar historial en Consumo por Punto de Medida).",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "lectura", shareKey: "lectura", label: "N° Lectura aportada", placeholder: "Ej: 15840", col: "col-md-6" },
+                    { id: "fechaAporte", shareKey: "fechaLectura", label: "Fecha de toma/aporte", placeholder: "Ej: 30/11/2026", col: "col-md-6" },
+                    { id: "ejecutivo", shareKey: "ejecutivo", label: "Nombre Ejecutivo", placeholder: "Ej: Juana Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `APORTA LECTURA ${v.lectura} TOMADA EL DÍA ${v.fechaAporte} // ${v.ejecutivo} // ${v.idLlamado}`
+            },
+            gi_financiacion: {
+                casoHtml: `
+                    <strong>Financiación de Deuda (Plan 25 / Plan 138):</strong>
+                    <ul class="mb-0 ps-3 mt-1">
+                        <li><strong>Requisitos:</strong> Producto Activo con deuda vencida, <strong>mínimo 2 saldos pendientes</strong>, CI vigente validada en Registro Civil, tope <strong>$1.000.000</strong> (o abonar diferencia), pie mín. <strong>30%</strong>, hasta <strong>24 cuotas</strong>, máx. <strong>4 convenios en 12 meses móviles</strong>.</li>
+                        <li><strong>No aplica:</strong> Tarifa/empalme provisorio, convenio vigente sin anular, bloqueo sistémico o menos de 2 boletas impagas.</li>
+                        <li><strong>Importante (Pie):</strong> Informar al cliente que debe pagar el cupón <strong>antes de las 23:59 hrs de hoy</strong> usando el <strong>N° de cupón</strong> (no el N° de cliente).</li>
+                    </ul>
+                `,
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "nombre", shareKey: "nombre", label: "Nombre del cliente", placeholder: "Ej: Juan Perez", col: "col-md-6" },
+                    { id: "rut", shareKey: "rut", label: "RUT cliente", placeholder: "Ej: 12.345.678-9", col: "col-md-6", isRut: true },
+                    { id: "cuotasPie", shareKey: "cuotasPie", label: "Cuotas y pie", placeholder: "Ej: 6 cuotas / $25.000 pie (o sin pie)", col: "col-md-6" },
+                    {
+                        id: "subsidio",
+                        shareKey: "subsidio",
+                        label: "Condición de subsidio",
+                        type: "select",
+                        options: ["SIN SUBSIDIO", "CON SUBSIDIO"],
+                        col: "col-md-3"
+                    },
+                    {
+                        id: "convenioCovid",
+                        shareKey: "convenioCovid",
+                        label: "Convenio COVID",
+                        type: "select",
+                        options: ["SIN CONVENIO COVID", "CON CONVENIO COVID"],
+                        col: "col-md-3"
+                    },
+                    { id: "ejecutivo", shareKey: "ejecutivo", label: "Nombre quien ingresa", placeholder: "Ej: Juana Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `${v.nombre} ${v.rut} / ${v.cuotasPie} / ${v.subsidio} / ${v.convenioCovid} / ${v.ejecutivo} / ${v.idLlamado}`
+            },
+            gi_anulacion_fin: {
+                caso: "GI Cerrada (Causal: Facturación – Financiación) — Solo titular/solicitante original. Enviar ficha secundaria al Grupo de Financiación para anular el convenio activo antes de pactar uno nuevo.",
+                defaultSecundaria: "sec_anular_fin",
+                campos: [
+                    { id: "motivo", shareKey: "motivo", label: "Motivo de la anulación", placeholder: "Ej: Cliente solicita pago total al contado", col: "col-12" },
+                    { id: "nombre", shareKey: "nombre", label: "Nombre completo del cliente", placeholder: "Ej: Juan Perez", col: "col-md-6" },
+                    { id: "rut", shareKey: "rut", label: "RUT", placeholder: "Ej: 12.345.678-9", col: "col-md-6", isRut: true },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-4" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma / Ejecutivo", placeholder: "Ej: Juana Perez", col: "col-md-4", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-4" }
+                ],
+                generar: (v) => `Motivo: ${v.motivo} / Nombre del cliente: ${v.nombre} / RUT: ${v.rut} / Fono: ${v.fono} / ${v.firma} / ID del llamado: ${v.idLlamado}`
+            },
+            gi_reconexiones: {
+                caso: "GI Abierta — Escalamiento urgente a Back Office (o Supervisión fuera de horario hábil) por reconexión de pago vencida (>24 hrs).",
+                defaultSecundaria: "sec_reconexiones",
+                campos: [
+                    { id: "motivo", shareKey: "motivo", label: "Motivo del llamado", placeholder: "Ej: Reconexión pendiente supera 24 hrs", col: "col-12" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma EAC", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `${v.motivo} // ${v.firma} // ${v.idLlamado}`
+            },
+            gi_tramites_admin: {
+                caso: "GI Abierta — Cambio de dirección, titular, bloqueo de financiación, devolución saldo a favor o trámites administrativos.",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "documentos", shareKey: "documentos", label: "Documentación adjunta / Trámite", placeholder: "Ej: Certificado Número Municipal / RUT / Giro", col: "col-12" },
+                    { id: "gi", shareKey: "gi", label: "N° GI Abierta", placeholder: "Ej: 45678912", col: "col-md-5" },
+                    {
+                        id: "destino",
+                        shareKey: "destino",
+                        label: "Derivado a",
+                        type: "select",
+                        options: ["AUTOGESTIÓN WEB CHILQUINTA", "BACK OFFICE FILIALES"],
+                        col: "col-md-7"
+                    },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma EAC", placeholder: "Ej: Juana Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `Adjunta ${v.documentos} / GI ABIERTA N° ${v.gi} / Derivado a ${v.destino} / ${v.firma} / ${v.idLlamado}`
+            },
+            gi_regularizacion_retiro: {
+                caso: "GI Abierta — Entrega de N° de gestión para normalizar suministro retirado y carga de documentos en web (www.chilquinta.cl > Cambios y trámites).",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "rut", shareKey: "rut", label: "RUT solicitante", placeholder: "Ej: 12.345.678-9", col: "col-md-4", isRut: true },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-4" },
+                    { id: "gi", shareKey: "gi", label: "N° GI Abierta", placeholder: "Ej: 45678912", col: "col-md-4" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `SOLICITA REGULARIZACIÓN DE RETIRO DEFINITIVO / RUT: ${v.rut} / FONO: ${v.fono} / SE ENTREGA GI ABIERTA N° ${v.gi} PARA CARGA WEB EN CAMBIOS Y TRÁMITES / ${v.firma} / ${v.idLlamado}`
+            },
+            gi_ed_nuevo: {
+                caso: "GI Abierta — Inscripción provisoria por 30 días de paciente electrodependiente sin registro previo (notificar a Supervisión para exclusión de corte).",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "paciente", shareKey: "paciente", label: "Paciente (Nombre - RUT)", placeholder: "Ej: Juana Perez - 11.222.333-4", col: "col-md-6" },
+                    { id: "tutor", shareKey: "tutor", label: "Tutor (Nombre - RUT)", placeholder: "Ej: Juan Perez - 15.666.777-8", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-4" },
+                    { id: "maquina", shareKey: "maquina", label: "Tipo de máquina", placeholder: "Ej: Concentrador de oxígeno", col: "col-md-4" },
+                    { id: "autonomia", shareKey: "autonomia", label: "Autonomía", placeholder: "Ej: 4 horas / Sin respaldo", col: "col-md-4" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juana Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `REGISTRO ELECTRODEPENDIENTE / PACIENTE: ${v.paciente} // TUTOR: ${v.tutor} // ${v.fono} // SE LEE ANEXO 3 // ${v.maquina} // ${v.autonomia} // ${v.firma} // ${v.idLlamado}`
+            },
+            gi_ed_emergencia: {
+                caso: "GI Abierta — Protocolo de emergencia y escalamiento inmediato a Supervisión de Turno para cliente electrodependiente.",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "paciente", shareKey: "nombre", label: "Nombre Paciente", placeholder: "Ej: Juan Perez", col: "col-md-6" },
+                    { id: "autonomia", shareKey: "autonomia", label: "Autonomía (Horas/Minutos)", placeholder: "Ej: 2 horas", col: "col-md-6" },
+                    {
+                        id: "registroOsf",
+                        shareKey: "registroOsf",
+                        label: "Registro OSF",
+                        type: "select",
+                        options: ["SI", "NO"],
+                        col: "col-md-4"
+                    },
+                    { id: "supervisor", shareKey: "supervisor", label: "Notificado a Supervisor", placeholder: "Ej: Juana Perez", col: "col-md-4" },
+                    { id: "gi", shareKey: "gi", label: "GI ABIERTA N°", placeholder: "Ej: 45678912", col: "col-md-4" },
+                    { id: "recarga", shareKey: "recarga", label: "Recarga Combustible Filiales Centro (opcional)", placeholder: "Ej: Solicita recarga (dejar vacío si no aplica)", col: "col-12", optional: true },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `Paciente: ${v.paciente} / Autonomía: ${v.autonomia} / Registro OSF: ${v.registroOsf} / Notificado a Supervisor: ${v.supervisor} / GI ABIERTA N° ${v.gi}${v.recarga ? ` / ${v.recarga}` : ""} / ${v.firma} / ${v.idLlamado}`
+            },
+            gi_ed_fallecido: {
+                caso: "GI Abierta — Registro de deceso de un paciente electrodependiente previamente empadronado.",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "tutor", shareKey: "tutor", label: "Nombre y RUT tutor o quien llama", placeholder: "Ej: Juan Perez - 15.666.777-8", col: "col-md-6" },
+                    { id: "paciente", shareKey: "paciente", label: "Nombre y RUT paciente fallecido", placeholder: "Ej: Juana Perez - 11.222.333-4", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-4" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-4", persist: true },
+                    { id: "idTpc", shareKey: "idLlamado", label: "ID llamado o TPC", placeholder: "Ej: 987654321", col: "col-md-4" }
+                ],
+                generar: (v) => `Electrodependiente fallecido / Nombre y rut del tutor o de la persona que llama: ${v.tutor} / Nombre y rut del paciente fallecido: ${v.paciente} / Teléfono: ${v.fono} / ${v.firma} / ${v.idTpc}`
+            },
+            gi_ed_domicilio: {
+                caso: "GI Abierta — Registro de cambio de domicilio de un paciente electrodependiente empadronado.",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "contacto", shareKey: "tutor", label: "Nombre y RUT quien se contacta", placeholder: "Ej: Juana Perez - 15.666.777-8", col: "col-md-6" },
+                    { id: "paciente", shareKey: "paciente", label: "Nombre y RUT Paciente", placeholder: "Ej: Juan Perez - 11.222.333-4", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-4" },
+                    { id: "motivo", shareKey: "motivo", label: "Motivo", placeholder: "Ej: Traslado a nuevo domicilio", col: "col-md-8" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juana Perez", col: "col-md-6", persist: true },
+                    { id: "idTpc", shareKey: "idLlamado", label: "ID llamado o TPC", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `Electrodependiente Cambio de Domicilio / nombre y Rut de persona que se contacta: ${v.contacto} / nombre y Rut Paciente: ${v.paciente} / Teléfono: ${v.fono} / Motivo: ${v.motivo} / ${v.firma} / ${v.idTpc}`
+            },
+            gi_ed_alta: {
+                caso: "GI Abierta — Registro de alta médica de un paciente electrodependiente empadronado.",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "tutor", shareKey: "tutor", label: "Nombre y RUT tutor o quien llama", placeholder: "Ej: Juan Perez - 15.666.777-8", col: "col-md-6" },
+                    { id: "paciente", shareKey: "paciente", label: "Nombre y RUT paciente", placeholder: "Ej: Juana Perez - 11.222.333-4", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-4" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-4", persist: true },
+                    { id: "idTpc", shareKey: "idLlamado", label: "ID llamado o TPC", placeholder: "Ej: 987654321", col: "col-md-4" }
+                ],
+                generar: (v) => `Electrodependiente / Nombre y rut del tutor o de la persona que llama: ${v.tutor} / Nombre y rut del paciente: ${v.paciente} / Teléfono: ${v.fono} / Motivo: ya no es electrodependiente (dado de alta médica, etc) / ${v.firma} / ${v.idTpc}`
+            },
+            gi_at_paso1: {
+                caso: "GI Abierta (Back Office) — Solicitud de formulario para desconexión programada en Alta Tensión (AT).",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "datosCliente", shareKey: "datosCliente", label: "Datos Cliente (Nombre, RUT, Fono, Correo)", placeholder: "Ej: Empresa SpA / 76.123.456-7 / 912345678 / correo@empresa.cl", col: "col-12" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma EAC", placeholder: "Ej: Juana Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `BO/Solicita formulario DX / ${v.datosCliente} / ${v.firma} / ${v.idLlamado}`
+            },
+            gi_at_paso2: {
+                caso: "GI Abierta (Back Office) — Recepción de documentos para desconexión programada en Alta Tensión (AT).",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "datosCliente", shareKey: "datosCliente", label: "Datos Cliente (Nombre, RUT, Fono, Correo)", placeholder: "Ej: Empresa SpA / 76.123.456-7 / 912345678 / correo@empresa.cl", col: "col-12" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma EAC", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `Formulario desconexión AT programada / ${v.datosCliente} / ${v.firma} / ${v.idLlamado}`
+            },
+            gi_pago_no_abonado: {
+                caso: "GI Abierta (Back Office) — Pago no abonado >72 hrs con servicio SUSPENDIDO (si está CONECTADO usar Queja Causal 3410).",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juana Perez", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `PAGO NO ABONADO / ${v.nombre} / ${v.fono} / ${v.firma} / ${v.idLlamado}`
+            },
+            gi_pago_erroneo: {
+                caso: "GI Abierta (Back Office) — Regularización de pago abonado a un número de cliente incorrecto.",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "clientes", shareKey: "clientesPago", label: "Cliente correcto e incorrecto", placeholder: "Ej: Correcto: 123456 / Incorrecto: 654321", col: "col-12" },
+                    { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juana Perez", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `PAGO ERRÓNEO / ${v.clientes} / ${v.nombre} / ${v.fono} / ${v.firma} / ${v.idLlamado}`
+            },
+            di_estandar: {
+                caso: "DI (Emergencia General) — Corte de suministro en domicilio, bajo voltaje, problema en empalme, líneas o postes.",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juana Perez", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
+                    { id: "referencia", shareKey: "referencia", label: "Referencia domicilio", placeholder: "Ej: Frente a plaza, portón verde", col: "col-12" },
+                    {
+                        id: "posibleCobro",
+                        shareKey: "posibleCobro",
+                        label: "Información de cobro",
+                        type: "select",
+                        options: OPCIONES_COBRO,
+                        col: "col-md-6"
+                    },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-3", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-3" }
+                ],
+                generar: (v) => `${v.nombre} / ${v.fono} / ${v.referencia} / ${v.posibleCobro} / ${v.firma} / ${v.idLlamado}`
+            },
+            di_prioridad1: {
+                caso: "DI + Escalamiento Crítico Prioridad 1 (Postes chocados, cables caídos, medidores/casas energizadas, bomberos).",
+                defaultSecundaria: "sec_prioridad1",
+                campos: [
+                    { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juana Perez", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
+                    { id: "referencia", shareKey: "referencia", label: "Referencia domicilio", placeholder: "Ej: Frente a plaza, portón verde", col: "col-12" },
+                    {
+                        id: "posibleCobro",
+                        shareKey: "posibleCobro",
+                        label: "Información de cobro",
+                        type: "select",
+                        options: OPCIONES_COBRO,
+                        col: "col-md-6"
+                    },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-3", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-3" }
+                ],
+                generar: (v) => `${v.nombre} / ${v.fono} / ${v.referencia} / ${v.posibleCobro} / ${v.firma} / ${v.idLlamado}`
+            },
+            di_ed_sin_asistencia: {
+                caso: "DI Causal 184 — Paciente electrodependiente sin energía eléctrica que NO requiere asistencia adicional inmediata.",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "nombre", shareKey: "nombre", label: "Nombre de quien llama", placeholder: "Ej: Juana Perez", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
+                    { id: "referencia", shareKey: "referencia", label: "Referencia domicilio", placeholder: "Ej: Casa esquina, reja negra", col: "col-md-6" },
+                    { id: "autonomiaMaquina", shareKey: "autonomiaMaquina", label: "Autonomía y máquina", placeholder: "Ej: 6 hrs / Concentrador", col: "col-md-6" },
+                    { id: "ejecutivo", shareKey: "ejecutivo", label: "Nombre Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `Electrodependiente: ${v.nombre} / ${v.fono} / ${v.referencia} / ${v.autonomiaMaquina} / Se entregan medidas de seguridad / Atte. ${v.ejecutivo} y ${v.idLlamado}`
+            },
+            di_ed_con_asistencia: {
+                caso: "Ingresar 2 DI (Causal 184 Sin energía + Causal 3769 Gestión Electrodependiente) — Paciente sin suministro y quedándose sin autonomía.",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "nombre", shareKey: "nombre", label: "Nombre de quien llama", placeholder: "Ej: Juana Perez", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
+                    { id: "referencia", shareKey: "referencia", label: "Referencia domicilio", placeholder: "Ej: Casa esquina, reja negra", col: "col-md-6" },
+                    { id: "autonomiaMaquina", shareKey: "autonomiaMaquina", label: "Autonomía y máquina", placeholder: "Ej: Sin autonomía / Ventilador", col: "col-md-6" },
+                    { id: "ejecutivo", shareKey: "ejecutivo", label: "Nombre Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `Electrodependiente: ${v.nombre} / ${v.fono} / ${v.referencia} / ${v.autonomiaMaquina} / Se entregan medidas de seguridad / Atte. ${v.ejecutivo} y ${v.idLlamado}`
+            },
+            di_ed_recarga: {
+                caso: "DI Causal 3769 — Entrega o recarga de combustible/gas para generadores o revisión de respaldos (Grupo Konecta / Despacho).",
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "nombre", shareKey: "nombre", label: "Nombre de quien llama", placeholder: "Ej: Juana Perez", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
+                    { id: "estadoAutonomia", shareKey: "estadoAutonomia", label: "Con / Sin autonomía", placeholder: "Ej: Sin autonomía", col: "col-md-5" },
+                    { id: "detalleAsistencia", shareKey: "detalleAsistencia", label: "Tipo asistencia (combustible, gas, batería)", placeholder: "Ej: recarga de combustible", col: "col-md-7" },
+                    { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `Electro / ${v.nombre} / Fono: ${v.fono} / ${v.estadoAutonomia}, cliente solicita asistencia (${v.detalleAsistencia}) / ${v.firma} / ${v.idLlamado}`
+            },
+            rec_error_lectura: {
+                mostrarCarta: true,
+                casoHtml: `
+                    <strong>Reclamo por Cargos — Causal 3502 (Error de Lectura en Terreno):</strong>
+                    <ul class="mb-0 ps-3 mt-1">
+                        <li>Verificar en <em>Clientes &gt; Solicitudes</em> que no exista un reclamo previo en estado <strong>Registrado</strong>.</li>
+                        <li>Seleccionar obligatoriamente el <strong>estado de cuenta más ANTIGUO e IMPAGO</strong> (evita corte durante el análisis).</li>
+                        <li>En <strong>LuzLinares</strong> usar causales estándar Utilities (reservar <em>Interluz</em> solo para Internet). Llamar siempre <strong>"Reclamo"</strong> frente al cliente.</li>
+                    </ul>
+                `,
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "nRegistro", shareKey: "nRegistro", label: "N° Registro Reclamo OSF (para leer en Carta SEC)", placeholder: "Ej: 102938475", col: "col-md-4" },
+                    { id: "lectura", shareKey: "lectura", label: "N° Lectura aportada", placeholder: "Ej: 15840", col: "col-md-4" },
+                    { id: "fechaLectura", shareKey: "fechaLectura", label: "Fecha de lectura", placeholder: "Ej: 30/11/2026", col: "col-md-4" },
+                    { id: "correo", shareKey: "correo", label: "Correo cliente (o indicar NO TIENE CORREO)", placeholder: "Ej: juanperez@correo.cl / NO TIENE CORREO", col: "col-12" },
+                    { id: "ejecutivo", shareKey: "ejecutivo", label: "Nombre y Apellido Ejecutivo", placeholder: "Ej: Juana Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `CLIENTE OBJETA EL COBRO DE SU BOLETA POR ERROR DE LECTURA, APORTA LECTURA DE ${v.lectura} TOMADA EL DÍA ${v.fechaLectura} / ${v.correo} / SE LEE CARTA DE CONFIRMACIÓN / ${v.ejecutivo} / ${v.idLlamado}`
+            },
+            rec_estimacion: {
+                mostrarCarta: true,
+                casoHtml: `
+                    <strong>Reclamo por Cargos — Causal 3503 (Estimación de Lectura):</strong>
+                    <ul class="mb-0 ps-3 mt-1">
+                        <li>Verificar en <em>Clientes &gt; Solicitudes</em> que no exista un reclamo previo en estado <strong>Registrado</strong>.</li>
+                        <li>Seleccionar obligatoriamente el <strong>estado de cuenta más ANTIGUO e IMPAGO</strong> en OSF.</li>
+                        <li>En <strong>LuzLinares</strong> usar causales estándar Utilities (<em>Interluz</em> solo aplica a Internet).</li>
+                    </ul>
+                `,
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "nRegistro", shareKey: "nRegistro", label: "N° Registro Reclamo OSF (para leer en Carta SEC)", placeholder: "Ej: 102938475", col: "col-md-4" },
+                    { id: "lectura", shareKey: "lectura", label: "N° Lectura aportada", placeholder: "Ej: 15840", col: "col-md-4" },
+                    { id: "fechaLectura", shareKey: "fechaLectura", label: "Fecha de lectura", placeholder: "Ej: 30/11/2026", col: "col-md-4" },
+                    {
+                        id: "motivoNoLectura",
+                        shareKey: "motivoNoLectura",
+                        label: "Motivo indicado por cliente",
+                        type: "select",
+                        options: ["CLIENTE INDICA QUE NO HAY MORADORES", "CLIENTE INDICA QUE MEDIDOR NO ES VISIBLE"],
+                        col: "col-md-6"
+                    },
+                    { id: "correo", shareKey: "correo", label: "Correo cliente (o indicar NO TIENE CORREO)", placeholder: "Ej: juanaperez@correo.cl / NO TIENE CORREO", col: "col-md-6" },
+                    { id: "ejecutivo", shareKey: "ejecutivo", label: "Nombre y Apellido Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `CLIENTE OBJETA EL COBRO DE SU BOLETA POR ESTIMACIÓN DE LECTURA, APORTA LECTURA DE ${v.lectura} TOMADA EL DÍA ${v.fechaLectura} / ${v.motivoNoLectura} / ${v.correo} / SE LEE CARTA DE CONFIRMACIÓN / ${v.ejecutivo} / ${v.idLlamado}`
+            },
+            rec_cobro_excesivo: {
+                mostrarCarta: true,
+                casoHtml: `
+                    <strong>Reclamo por Cargos — Aumento en Facturación / Cobro Excesivo:</strong>
+                    <ul class="mb-0 ps-3 mt-1">
+                        <li>Nivel de Producto &gt; Panel de Procesos &gt; <strong>Registro de Reclamos por Cargos</strong>.</li>
+                        <li>Seleccionar obligatoriamente el <strong>estado de cuenta más ANTIGUO e IMPAGO</strong>.</li>
+                        <li>En <strong>LuzLinares</strong> usar causales estándar Utilities (<em>Interluz</em> solo aplica a Internet).</li>
+                    </ul>
+                `,
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "nRegistro", shareKey: "nRegistro", label: "N° Registro Reclamo OSF (para leer en Carta SEC)", placeholder: "Ej: 102938475", col: "col-md-4" },
+                    {
+                        id: "causalCobro",
+                        shareKey: "causalCobro",
+                        label: "Causal de Cobro Excesivo",
+                        type: "select",
+                        options: CAUSALES_RECLAMO_CARGOS,
+                        col: "col-md-8"
+                    },
+                    { id: "correo", shareKey: "correo", label: "Correo cliente (o indicar NO TIENE CORREO)", placeholder: "Ej: juanperez@correo.cl / NO TIENE CORREO", col: "col-12" },
+                    { id: "ejecutivo", shareKey: "ejecutivo", label: "Nombre y Apellido Ejecutivo", placeholder: "Ej: Juana Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `CLIENTE OBJETA EL COBRO DE SU BOLETA POR ${v.causalCobro} / ${v.correo} / SE LEE CARTA DE CONFIRMACIÓN / ${v.ejecutivo} / ${v.idLlamado}`
+            },
+            rec_queja: {
+                mostrarCarta: true,
+                casoHtml: `
+                    <strong>Registro de Queja (Calidad de Servicio / Plazos / Mantención — NUNCA por dinero):</strong>
+                    <ul class="mb-0 ps-3 mt-1">
+                        <li>Concepto de uso interno: frente al cliente llamarlo siempre <strong>"Reclamo"</strong>.</li>
+                        <li>Verificar en <em>Clientes &gt; Solicitudes</em> que no exista otra Queja en estado <strong>Registrado</strong> por la misma causal.</li>
+                        <li>Para <strong>Artefactos Dañados (3370)</strong>: se asigna OT a Servicio Técnico Externo (A&amp;A) con garantía de 3 meses tras reparación.</li>
+                    </ul>
+                `,
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "nRegistro", shareKey: "nRegistro", label: "N° Registro Solicitud OSF (para leer en Carta SEC)", placeholder: "Ej: 102938475", col: "col-md-4" },
+                    {
+                        id: "causalQueja",
+                        shareKey: "causalQueja",
+                        label: "Causal de Queja en OSF",
+                        type: "select",
+                        options: CAUSALES_QUEJA,
+                        col: "col-md-8"
+                    },
+                    { id: "detalle", shareKey: "detalle", label: "Detalle / Antecedentes del caso (fecha, artefactos, fono)", placeholder: "Ej: Corte el 29/11 daña TV Samsung y refrigerador / Fono 912345678", col: "col-12" },
+                    { id: "correo", shareKey: "correo", label: "Correo cliente (o indicar NO TIENE CORREO)", placeholder: "Ej: juanaperez@correo.cl / NO TIENE CORREO", col: "col-12" },
+                    { id: "ejecutivo", shareKey: "ejecutivo", label: "Nombre y Apellido Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `CLIENTE INGRESA RECLAMO POR ${v.causalQueja}: ${v.detalle} / ${v.correo} / SE LEE CARTA DE CONFIRMACIÓN / ${v.ejecutivo} / ${v.idLlamado}`
+            },
+            rec_recurso_reposicion: {
+                mostrarCarta: true,
+                casoHtml: `
+                    <strong>Recurso de Reposición (RR — Segunda Instancia):</strong>
+                    <ul class="mb-0 ps-3 mt-1">
+                        <li>Aplica cuando el cliente está disconforme con la respuesta de una Queja o Reclamo previo en estado <strong>Atendido</strong>.</li>
+                        <li>Vincular a la solicitud origen en estado <em>Atendido</em> seleccionando exactamente la <strong>misma causal</strong> del trámite inicial. Frente al cliente llamarlo siempre <strong>"Reclamo"</strong>.</li>
+                    </ul>
+                `,
+                defaultSecundaria: "ninguna",
+                campos: [
+                    { id: "nRegistro", shareKey: "nRegistro", label: "N° Registro Nuevo RR (para leer en Carta SEC)", placeholder: "Ej: 102999888", col: "col-md-4" },
+                    { id: "solicitudOrigen", shareKey: "solicitudOrigen", label: "N° Solicitud Origen (Atendida)", placeholder: "Ej: 102938475", col: "col-md-4" },
+                    { id: "causalOriginal", shareKey: "causalOriginal", label: "Misma Causal Original", placeholder: "Ej: 3348 Aumento Facturación / 3370 Artefactos", col: "col-md-4" },
+                    { id: "motivo", shareKey: "motivo", label: "Motivo de disconformidad con la respuesta", placeholder: "Ej: Cliente rechaza informe técnico y solicita reevaluación", col: "col-12" },
+                    { id: "correo", shareKey: "correo", label: "Correo cliente (o indicar NO TIENE CORREO)", placeholder: "Ej: juanperez@correo.cl / NO TIENE CORREO", col: "col-12" },
+                    { id: "ejecutivo", shareKey: "ejecutivo", label: "Nombre y Apellido Ejecutivo", placeholder: "Ej: Juana Perez", col: "col-md-6", persist: true },
+                    { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
+                ],
+                generar: (v) => `RECURSO DE REPOSICIÓN SOBRE SOLICITUD ATENDIDA N° ${v.solicitudOrigen} (CAUSAL: ${v.causalOriginal}): ${v.motivo} / ${v.correo} / SE LEE CARTA DE CONFIRMACIÓN / ${v.ejecutivo} / ${v.idLlamado}`
+            }
+        };
+
+        const SECUNDARIAS = {
+            sec_reconexiones: {
+                campos: [
+                    { id: "motivo", shareKey: "motivo", label: "Motivo", placeholder: "Ej: Reconexión pendiente > 24 hrs", col: "col-md-6" },
+                    { id: "filialComuna", shareKey: "filialComuna", label: "Filial / Comuna", placeholder: "Ej: Chilquinta / Valparaíso", col: "col-md-6" },
+                    { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juana Perez", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
+                    { id: "nc", shareKey: "nc", label: "NC (N° Cliente)", placeholder: "Ej: 1234567", col: "col-md-6" },
+                    { id: "gi", shareKey: "gi", label: "GI", placeholder: "Ej: 45678912", col: "col-md-6" }
+                ],
+                generar: (v) => [
+                    "RECONEXIONES:",
+                    `MOTIVO: ${v.motivo}`,
+                    `FILIAL / COMUNA: ${v.filialComuna}`,
+                    `NOMBRE: ${v.nombre}`,
+                    `FONO: ${v.fono}`,
+                    `NC: ${v.nc}`,
+                    `GI: ${v.gi}`
+                ].join("\n")
+            },
+            sec_anular_fin: {
+                campos: [
+                    { id: "motivo", shareKey: "motivo", label: "Motivo", placeholder: "Ej: Solicita pago contado", col: "col-12" },
+                    { id: "nc", shareKey: "nc", label: "NC (N° Cliente)", placeholder: "Ej: 1234567", col: "col-md-6" },
+                    { id: "gi", shareKey: "gi", label: "GI", placeholder: "Ej: 45678912", col: "col-md-6" },
+                    { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juan Perez", col: "col-md-6" },
+                    { id: "rut", shareKey: "rut", label: "RUT", placeholder: "Ej: 12.345.678-9", col: "col-md-6", isRut: true },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-5" },
+                    { id: "direccion", shareKey: "direccion", label: "Dirección", placeholder: "Ej: Av. Argentina 123, Valparaíso", col: "col-md-7" }
+                ],
+                generar: (v) => [
+                    "ANULAR FINANCIACION",
+                    `MOTIVO: ${v.motivo}`,
+                    `NC: ${v.nc}`,
+                    `GI: ${v.gi}`,
+                    `NOMBRE: ${v.nombre}`,
+                    `RUT: ${v.rut}`,
+                    `FONO: ${v.fono}`,
+                    `DIRECCION: ${v.direccion}`
+                ].join("\n")
+            },
+            sec_prioridad1: {
+                campos: [
+                    { id: "motivo", shareKey: "motivo", label: "Motivo", placeholder: "Ej: Electrodependiente sin autonomía / Riesgo", col: "col-12" },
+                    { id: "di", shareKey: "di", label: "DI", placeholder: "Ej: 78945612", col: "col-md-4" },
+                    { id: "gi", shareKey: "gi", label: "GI", placeholder: "Ej: 45678912", col: "col-md-4" },
+                    { id: "po", shareKey: "po", label: "PO (Power On)", placeholder: "Ej: 102938", col: "col-md-4" },
+                    { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juana Perez", col: "col-md-6" },
+                    { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
+                    { id: "correo", shareKey: "correo", label: "Correo cliente (o indicar NO TIENE CORREO)", placeholder: "Ej: juanaperez@correo.cl / NO TIENE CORREO", col: "col-md-5" },
+                    { id: "nis", shareKey: "nc", label: "NIS / N° Servicio", placeholder: "Ej: 1234567", col: "col-md-3" },
+                    { id: "filialComuna", shareKey: "filialComuna", label: "Filial / Comuna", placeholder: "Ej: Luz Linares / Linares", col: "col-md-4" }
+                ],
+                generar: (v) => [
+                    "PRIORIDADES 1",
+                    `MOTIVO: ${v.motivo}`,
+                    `DI: ${v.di}`,
+                    `GI: ${v.gi}`,
+                    `NOMBRE: ${v.nombre}`,
+                    `FONO: ${v.fono}`,
+                    `CORREO: ${v.correo}`,
+                    `PO: ${v.po}`,
+                    `NIS: ${v.nc}`,
+                    `FILIAL/COMUNA: ${v.filialComuna}`
+                ].join("\n")
+            }
+        };
+
+        const inputFiltro = document.getElementById("filtroGlosa");
+        const btnLimpiarFiltro = document.getElementById("btnLimpiarFiltro");
+        const selectTipo = document.getElementById("tipoGlosa");
+        const selectSecundaria = document.getElementById("tipoSecundaria");
+        const divCaso = document.getElementById("casoAplicacion");
+        const bloqueCartaSec = document.getElementById("bloqueCartaSec");
+        const textoCartaSec = document.getElementById("textoCartaSec");
+        const btnToggleCarta = document.getElementById("btnToggleCarta");
+        const divCampos = document.getElementById("camposDinamicos");
+        const bloqueSecundario = document.getElementById("bloqueSecundario");
+        const divCamposSec = document.getElementById("camposSecundarios");
+        const txtGlosa = document.getElementById("glosaGenerada");
+        const btnCopiar = document.getElementById("btnCopiar");
+        const btnLimpiar = document.getElementById("btnLimpiar");
+
+        let cartaForzadaManual = false;
+
+        function actualizarEstadoVisualInput(input, opcional) {
+            if (opcional) {
+                input.classList.remove("campo-pendiente", "campo-completo");
+                return;
+            }
+            const tieneValor = input.value.trim().length > 0;
+            input.classList.toggle("campo-completo", tieneValor);
+            input.classList.toggle("campo-pendiente", !tieneValor);
+        }
+
+        function actualizarCartaSec(numRegistro) {
+            const numero = numRegistro && numRegistro.trim() ? numRegistro.trim() : "[N° DE REGISTRO]";
+            textoCartaSec.innerHTML = `
+                "Agradeceré tomar nota del número de registro asignado a su reclamo: <strong>N.° ${numero}</strong>.
+                De acuerdo con la reglamentación vigente, se realizará el análisis de su reclamo, de tal manera que la respuesta
+                <strong>no excederá los 30 días</strong>. Si no obtiene respuesta en el plazo establecido o no está conforme con la
+                solución dada, usted tiene el derecho de acudir a la <strong>SEC</strong> a través de su plataforma
+                <strong>www.sec.cl</strong> o llamar a la línea <strong>6000 231360 / (2) 2428 5520</strong>."
+            `;
+        }
+
+        function filtrarOpciones() {
+            const termino = normalizarTexto(inputFiltro.value.trim());
+            const optgroups = selectTipo.querySelectorAll("optgroup");
+            let primeraVisible = null;
+            let actualSigueVisible = false;
+
+            optgroups.forEach((group) => {
+                const opciones = group.querySelectorAll("option");
+                let visiblesEnGrupo = 0;
+
+                opciones.forEach((opt) => {
+                    const config = GLOSAS[opt.value];
+                    const textoCaso = config ? (config.caso || config.casoHtml || "") : "";
+                    const textoBuscable = normalizarTexto(`${opt.textContent} ${textoCaso}`);
+                    const coincide = !termino || textoBuscable.includes(termino);
+
+                    opt.hidden = !coincide;
+                    if (coincide) {
+                        visiblesEnGrupo++;
+                        if (!primeraVisible) primeraVisible = opt;
+                        if (opt.value === selectTipo.value) actualSigueVisible = true;
+                    }
+                });
+
+                group.hidden = visiblesEnGrupo === 0;
+            });
+
+            if (!actualSigueVisible && primeraVisible) {
+                selectTipo.value = primeraVisible.value;
+                cartaForzadaManual = false;
+                renderizarFormulario(true);
+            }
+        }
+
+        function crearControlCampo(campo) {
+            const key = campo.shareKey || campo.id;
+            const col = document.createElement("div");
+            col.className = campo.col || "col-12";
+
+            const label = document.createElement("label");
+            label.className = "form-label small mb-1";
+            label.htmlFor = `campo_${campo.id}`;
+            label.textContent = campo.label;
+
+            let control;
+
+            if (campo.type === "select") {
+                control = document.createElement("select");
+                control.className = "form-select form-select-sm campo-completo";
+                campo.options.forEach((optText) => {
+                    const opt = document.createElement("option");
+                    opt.value = optText;
+                    opt.textContent = optText;
+                    control.appendChild(opt);
+                });
+
+                if (datosSesion[key] && campo.options.includes(datosSesion[key])) {
+                    control.value = datosSesion[key];
+                } else {
+                    datosSesion[key] = control.value;
+                }
+
+                control.addEventListener("change", () => {
+                    datosSesion[key] = control.value;
+                    actualizarGlosa();
+                });
+            } else {
+                control = document.createElement("input");
+                control.type = "text";
+                control.className = "form-control form-control-sm";
+                control.placeholder = campo.placeholder || "";
+
+                let valorInicial = "";
+                if (Object.prototype.hasOwnProperty.call(datosSesion, key)) {
+                    valorInicial = datosSesion[key];
+                } else if (campo.persist) {
+                    valorInicial = obtenerEjecutivoPersistente();
+                    datosSesion[key] = valorInicial;
+                }
+
+                if (valorInicial) {
+                    control.value = campo.isRut ? formatRut(valorInicial) : valorInicial;
+                }
+
+                actualizarEstadoVisualInput(control, campo.optional);
+
+                control.addEventListener("input", () => {
+                    if (campo.isRut) {
+                        control.value = formatRut(control.value);
+                    }
+                    datosSesion[key] = control.value;
+                    if (campo.persist) {
+                        guardarEjecutivoPersistente(control.value);
+                    }
+                    actualizarEstadoVisualInput(control, campo.optional);
+                    actualizarGlosa();
+                });
+            }
+
+            control.id = `campo_${campo.id}`;
+            control.dataset.campoId = campo.id;
+            control.dataset.shareKey = key;
+            control.dataset.persist = campo.persist ? "true" : "false";
+            control.dataset.optional = campo.optional ? "true" : "false";
+
+            col.appendChild(label);
+            col.appendChild(control);
+            return col;
+        }
+
+        function vincularEnterUltimoCampo() {
+            const inputs = Array.from(document.querySelectorAll("#camposDinamicos input, #camposSecundarios input"));
+            inputs.forEach((inp, idx) => {
+                inp.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") {
+                        e.preventDefault();
+                        if (idx === inputs.length - 1) {
+                            btnCopiar.click();
+                        } else {
+                            inputs[idx + 1].focus();
+                        }
+                    }
+                });
+            });
+        }
+
+        function renderizarFormulario(sincronizarSecundaria = true) {
+            const config = GLOSAS[selectTipo.value];
+            if (sincronizarSecundaria) {
+                selectSecundaria.value = config.defaultSecundaria || "ninguna";
+            }
+
+            if (config.casoHtml) {
+                divCaso.innerHTML = config.casoHtml;
+            } else {
+                divCaso.textContent = config.caso;
+            }
+
+            if (config.mostrarCarta || cartaForzadaManual) {
+                bloqueCartaSec.classList.remove("d-none");
+            } else {
+                bloqueCartaSec.classList.add("d-none");
+            }
+
+            divCampos.innerHTML = "";
+            divCamposSec.innerHTML = "";
+
+            const idsRenderizados = new Set();
+
+            config.campos.forEach((campo) => {
+                idsRenderizados.add(campo.id);
+                divCampos.appendChild(crearControlCampo(campo));
+            });
+
+            const secKey = selectSecundaria.value;
+            if (secKey !== "ninguna" && SECUNDARIAS[secKey]) {
+                const camposExtra = SECUNDARIAS[secKey].campos.filter((c) => !idsRenderizados.has(c.id));
+                if (camposExtra.length > 0) {
+                    bloqueSecundario.classList.remove("d-none");
+                    camposExtra.forEach((campo) => {
+                        idsRenderizados.add(campo.id);
+                        divCamposSec.appendChild(crearControlCampo(campo));
+                    });
+                } else {
+                    bloqueSecundario.classList.add("d-none");
+                }
+            } else {
+                bloqueSecundario.classList.add("d-none");
+            }
+
+            vincularEnterUltimoCampo();
+            actualizarGlosa();
+        }
+
+        function actualizarGlosa() {
+            const config = GLOSAS[selectTipo.value];
+            const secKey = selectSecundaria.value;
+            const valores = {};
+
+            const todosCampos = [...config.campos];
+            if (secKey !== "ninguna" && SECUNDARIAS[secKey]) {
+                todosCampos.push(...SECUNDARIAS[secKey].campos);
+            }
+
+            todosCampos.forEach((campo) => {
+                if (valores[campo.id] !== undefined) return;
+                const control = document.getElementById(`campo_${campo.id}`);
+                const val = control ? control.value.trim() : "";
+                if (campo.optional) {
+                    valores[campo.id] = val;
+                } else {
+                    valores[campo.id] = val || `[${campo.label}]`;
+                }
+            });
+
+            const inputReg = document.getElementById("campo_nRegistro");
+            actualizarCartaSec(inputReg ? inputReg.value : "");
+
+            if (!valores.nombre) {
+                valores.nombre = valores.paciente || valores.tutor || valores.contacto || "[NOMBRE]";
+            }
+
+            let resultado = config.generar(valores);
+
+            if (secKey !== "ninguna" && SECUNDARIAS[secKey]) {
+                const glosaSecundaria = SECUNDARIAS[secKey].generar(valores);
+                resultado = `${resultado}\n${SEPARADOR_GLOSAS}\n${glosaSecundaria}`;
+                txtGlosa.rows = 11;
+            } else {
+                txtGlosa.rows = 3;
+            }
+
+            txtGlosa.value = resultado.toLocaleUpperCase("es-CL");
+        }
+
+        btnToggleCarta.addEventListener("click", () => {
+            cartaForzadaManual = bloqueCartaSec.classList.contains("d-none");
+            bloqueCartaSec.classList.toggle("d-none");
+        });
+
+        txtGlosa.addEventListener("input", () => {
+            const pos = txtGlosa.selectionStart;
+            txtGlosa.value = txtGlosa.value.toLocaleUpperCase("es-CL");
+            txtGlosa.setSelectionRange(pos, pos);
+        });
+
+        btnCopiar.addEventListener("click", async () => {
+            const texto = txtGlosa.value.toLocaleUpperCase("es-CL");
+            txtGlosa.value = texto;
+            try {
+                await navigator.clipboard.writeText(texto);
+            } catch {
+                txtGlosa.select();
+                document.execCommand("copy");
+            }
+
+            const textoOriginal = btnCopiar.textContent;
+            btnCopiar.textContent = "¡Copiada!";
+            btnCopiar.classList.replace("btn-primary", "btn-success");
+            setTimeout(() => {
+                btnCopiar.textContent = textoOriginal;
+                btnCopiar.classList.replace("btn-success", "btn-primary");
+            }, 1500);
+        });
+
+        btnLimpiar.addEventListener("click", () => {
+            Object.keys(datosSesion).forEach((key) => {
+                if (key !== "ejecutivo") {
+                    delete datosSesion[key];
+                }
+            });
+
+            const controles = document.querySelectorAll("#camposDinamicos input, #camposDinamicos select, #camposSecundarios input, #camposSecundarios select");
+            let primerControlLimpio = null;
+
+            controles.forEach((ctrl) => {
+                if (ctrl.tagName === "SELECT") {
+                    ctrl.selectedIndex = 0;
+                    datosSesion[ctrl.dataset.shareKey] = ctrl.value;
+                } else if (ctrl.dataset.persist !== "true") {
+                    ctrl.value = "";
+                    actualizarEstadoVisualInput(ctrl, ctrl.dataset.optional === "true");
+                    if (!primerControlLimpio) primerControlLimpio = ctrl;
+                }
+            });
+
+            actualizarGlosa();
+            if (primerControlLimpio) primerControlLimpio.focus();
+        });
+
+        inputFiltro.addEventListener("input", filtrarOpciones);
+        inputFiltro.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                inputFiltro.value = "";
+                filtrarOpciones();
+            }
+        });
+
+        btnLimpiarFiltro.addEventListener("click", () => {
+            inputFiltro.value = "";
+            filtrarOpciones();
+            inputFiltro.focus();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "c") {
+                e.preventDefault();
+                btnCopiar.click();
+            }
+        });
+
+        selectTipo.addEventListener("change", () => {
+            cartaForzadaManual = false;
+            renderizarFormulario(true);
+        });
+        selectSecundaria.addEventListener("change", () => renderizarFormulario(false));
+        renderizarFormulario(true);
+    </script>
+</body>
+
+</html>
