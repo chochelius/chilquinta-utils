@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generador de Glosas OSF v1.6</title>
+    <title>Generador de Glosas OSF v1.7</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
@@ -53,7 +53,7 @@
                 <button type="button" id="btnToggleCarta" class="btn btn-sm btn-outline-light">
                     Carta SEC
                 </button>
-                <span id="appVersion" class="badge bg-light text-primary fw-semibold">v1.6</span>
+                <span id="appVersion" class="badge bg-light text-primary fw-semibold">v1.7</span>
             </div>
         </div>
 
@@ -64,7 +64,7 @@
                     <label for="filtroGlosa" class="form-label fw-semibold small mb-1">Filtro rápido de glosas</label>
                     <div class="input-group input-group-sm">
                         <span class="input-group-text bg-white">Buscar</span>
-                        <input type="text" id="filtroGlosa" class="form-control" placeholder="Ej: BO, lectura, financiación, electro, queja, reconexión, retiro...">
+                        <input type="text" id="filtroGlosa" class="form-control" spellcheck="false" placeholder="Ej: BO, lectura, financiación, electro, queja, reconexión, retiro...">
                         <button type="button" id="btnLimpiarFiltro" class="btn btn-outline-secondary" title="Limpiar filtro">✕</button>
                     </div>
                 </div>
@@ -158,7 +158,7 @@
                             <kbd class="bg-dark text-white">Ctrl</kbd> + <kbd class="bg-dark text-white">Shift</kbd> + <kbd class="bg-dark text-white">C</kbd>
                         </span>
                     </div>
-                    <textarea id="glosaGenerada" class="form-control" rows="3"></textarea>
+                    <textarea id="glosaGenerada" class="form-control" rows="3" spellcheck="false"></textarea>
                 </div>
 
                 <!-- 5. Botones de acción -->
@@ -246,7 +246,7 @@
                 caso: "GI Cerrada — Atención informativa general o consultas resueltas en línea durante la interacción.",
                 defaultSecundaria: "ninguna",
                 campos: [
-                    { id: "motivo", shareKey: "motivo", label: "Motivo del llamado", placeholder: "Ej: Consulta saldo y fecha de vencimiento", col: "col-12" },
+                    { id: "motivo", shareKey: "motivo", label: "Motivo del llamado", placeholder: "Ej: Consulta saldo y fecha de vencimiento", col: "col-12", spellcheck: true },
                     { id: "firma", shareKey: "ejecutivo", label: "Firma EAC", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
                     { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
                 ],
@@ -256,7 +256,7 @@
                 caso: "GI Abierta al Back Office (BO) — Derivación genérica para solicitudes sin tipificación específica (ej. envío de resolución de queja/reclamo al correo del cliente).",
                 defaultSecundaria: "ninguna",
                 campos: [
-                    { id: "motivo", shareKey: "motivo", label: "Motivo / Solicitud al BO", placeholder: "Ej: Solicita envío de resolución de reclamo N° 102938475 al correo", col: "col-12" },
+                    { id: "motivo", shareKey: "motivo", label: "Motivo / Solicitud al BO", placeholder: "Ej: Solicita envío de resolución de reclamo N° 102938475 al correo", col: "col-12", spellcheck: true },
                     { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juana Perez", col: "col-md-6" },
                     { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
                     { id: "correo", shareKey: "correo", label: "Correo cliente (o indicar NO TIENE CORREO)", placeholder: "Ej: juanaperez@correo.cl / NO TIENE CORREO", col: "col-12" },
@@ -307,7 +307,7 @@
                 campos: [
                     { id: "nombre", shareKey: "nombre", label: "Nombre del cliente", placeholder: "Ej: Juan Perez", col: "col-md-6" },
                     { id: "rut", shareKey: "rut", label: "RUT cliente", placeholder: "Ej: 12.345.678-9", col: "col-md-6", isRut: true },
-                    { id: "cuotasPie", shareKey: "cuotasPie", label: "Cuotas y pie", placeholder: "Ej: 6 cuotas / $25.000 pie (o sin pie)", col: "col-md-6" },
+                    { id: "cuotasPie", shareKey: "cuotasPie", label: "Cuotas y pie", placeholder: "Ej: 6 cuotas / $25.000 pie (o sin pie)", col: "col-md-6", spellcheck: true },
                     {
                         id: "subsidio",
                         shareKey: "subsidio",
@@ -333,7 +333,7 @@
                 caso: "GI Cerrada (Causal: Facturación – Financiación) — Solo titular/solicitante original. Enviar ficha secundaria al Grupo de Financiación para anular el convenio activo antes de pactar uno nuevo.",
                 defaultSecundaria: "sec_anular_fin",
                 campos: [
-                    { id: "motivo", shareKey: "motivo", label: "Motivo de la anulación", placeholder: "Ej: Cliente solicita pago total al contado", col: "col-12" },
+                    { id: "motivo", shareKey: "motivo", label: "Motivo de la anulación", placeholder: "Ej: Cliente solicita pago total al contado", col: "col-12", spellcheck: true },
                     { id: "nombre", shareKey: "nombre", label: "Nombre completo del cliente", placeholder: "Ej: Juan Perez", col: "col-md-6" },
                     { id: "rut", shareKey: "rut", label: "RUT", placeholder: "Ej: 12.345.678-9", col: "col-md-6", isRut: true },
                     { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-4" },
@@ -346,7 +346,7 @@
                 caso: "GI Abierta — Escalamiento urgente a Back Office (o Supervisión fuera de horario hábil) por reconexión de pago vencida (>24 hrs).",
                 defaultSecundaria: "sec_reconexiones",
                 campos: [
-                    { id: "motivo", shareKey: "motivo", label: "Motivo del llamado", placeholder: "Ej: Reconexión pendiente supera 24 hrs", col: "col-12" },
+                    { id: "motivo", shareKey: "motivo", label: "Motivo del llamado", placeholder: "Ej: Reconexión pendiente supera 24 hrs", col: "col-12", spellcheck: true },
                     { id: "firma", shareKey: "ejecutivo", label: "Firma EAC", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
                     { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
                 ],
@@ -356,7 +356,7 @@
                 caso: "GI Abierta — Cambio de dirección, titular, bloqueo de financiación, devolución saldo a favor o trámites administrativos.",
                 defaultSecundaria: "ninguna",
                 campos: [
-                    { id: "documentos", shareKey: "documentos", label: "Documentación adjunta / Trámite", placeholder: "Ej: Certificado Número Municipal / RUT / Giro", col: "col-12" },
+                    { id: "documentos", shareKey: "documentos", label: "Documentación adjunta / Trámite", placeholder: "Ej: Certificado Número Municipal / RUT / Giro", col: "col-12", spellcheck: true },
                     { id: "gi", shareKey: "gi", label: "N° GI Abierta", placeholder: "Ej: 45678912", col: "col-md-5" },
                     {
                         id: "destino",
@@ -390,8 +390,8 @@
                     { id: "paciente", shareKey: "paciente", label: "Paciente (Nombre - RUT)", placeholder: "Ej: Juana Perez - 11.222.333-4", col: "col-md-6" },
                     { id: "tutor", shareKey: "tutor", label: "Tutor (Nombre - RUT)", placeholder: "Ej: Juan Perez - 15.666.777-8", col: "col-md-6" },
                     { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-4" },
-                    { id: "maquina", shareKey: "maquina", label: "Tipo de máquina", placeholder: "Ej: Concentrador de oxígeno", col: "col-md-4" },
-                    { id: "autonomia", shareKey: "autonomia", label: "Autonomía", placeholder: "Ej: 4 horas / Sin respaldo", col: "col-md-4" },
+                    { id: "maquina", shareKey: "maquina", label: "Tipo de máquina", placeholder: "Ej: Concentrador de oxígeno", col: "col-md-4", spellcheck: true },
+                    { id: "autonomia", shareKey: "autonomia", label: "Autonomía", placeholder: "Ej: 4 horas / Sin respaldo", col: "col-md-4", spellcheck: true },
                     { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juana Perez", col: "col-md-6", persist: true },
                     { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
                 ],
@@ -402,7 +402,7 @@
                 defaultSecundaria: "ninguna",
                 campos: [
                     { id: "paciente", shareKey: "nombre", label: "Nombre Paciente", placeholder: "Ej: Juan Perez", col: "col-md-6" },
-                    { id: "autonomia", shareKey: "autonomia", label: "Autonomía (Horas/Minutos)", placeholder: "Ej: 2 horas", col: "col-md-6" },
+                    { id: "autonomia", shareKey: "autonomia", label: "Autonomía (Horas/Minutos)", placeholder: "Ej: 2 horas", col: "col-md-6", spellcheck: true },
                     {
                         id: "registroOsf",
                         shareKey: "registroOsf",
@@ -413,7 +413,7 @@
                     },
                     { id: "supervisor", shareKey: "supervisor", label: "Notificado a Supervisor", placeholder: "Ej: Juana Perez", col: "col-md-4" },
                     { id: "gi", shareKey: "gi", label: "GI ABIERTA N°", placeholder: "Ej: 45678912", col: "col-md-4" },
-                    { id: "recarga", shareKey: "recarga", label: "Recarga Combustible Filiales Centro (opcional)", placeholder: "Ej: Solicita recarga (dejar vacío si no aplica)", col: "col-12", optional: true },
+                    { id: "recarga", shareKey: "recarga", label: "Recarga Combustible Filiales Centro (opcional)", placeholder: "Ej: Solicita recarga (dejar vacío si no aplica)", col: "col-12", optional: true, spellcheck: true },
                     { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
                     { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
                 ],
@@ -438,7 +438,7 @@
                     { id: "contacto", shareKey: "tutor", label: "Nombre y RUT quien se contacta", placeholder: "Ej: Juana Perez - 15.666.777-8", col: "col-md-6" },
                     { id: "paciente", shareKey: "paciente", label: "Nombre y RUT Paciente", placeholder: "Ej: Juan Perez - 11.222.333-4", col: "col-md-6" },
                     { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-4" },
-                    { id: "motivo", shareKey: "motivo", label: "Motivo", placeholder: "Ej: Traslado a nuevo domicilio", col: "col-md-8" },
+                    { id: "motivo", shareKey: "motivo", label: "Motivo", placeholder: "Ej: Traslado a nuevo domicilio", col: "col-md-8", spellcheck: true },
                     { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juana Perez", col: "col-md-6", persist: true },
                     { id: "idTpc", shareKey: "idLlamado", label: "ID llamado o TPC", placeholder: "Ej: 987654321", col: "col-md-6" }
                 ],
@@ -505,7 +505,7 @@
                 campos: [
                     { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juana Perez", col: "col-md-6" },
                     { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
-                    { id: "referencia", shareKey: "referencia", label: "Referencia domicilio", placeholder: "Ej: Frente a plaza, portón verde", col: "col-12" },
+                    { id: "referencia", shareKey: "referencia", label: "Referencia domicilio", placeholder: "Ej: Frente a plaza, portón verde", col: "col-12", spellcheck: true },
                     {
                         id: "posibleCobro",
                         shareKey: "posibleCobro",
@@ -525,7 +525,7 @@
                 campos: [
                     { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juana Perez", col: "col-md-6" },
                     { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
-                    { id: "referencia", shareKey: "referencia", label: "Referencia domicilio", placeholder: "Ej: Frente a plaza, portón verde", col: "col-12" },
+                    { id: "referencia", shareKey: "referencia", label: "Referencia domicilio", placeholder: "Ej: Frente a plaza, portón verde", col: "col-12", spellcheck: true },
                     {
                         id: "posibleCobro",
                         shareKey: "posibleCobro",
@@ -545,8 +545,8 @@
                 campos: [
                     { id: "nombre", shareKey: "nombre", label: "Nombre de quien llama", placeholder: "Ej: Juana Perez", col: "col-md-6" },
                     { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
-                    { id: "referencia", shareKey: "referencia", label: "Referencia domicilio", placeholder: "Ej: Casa esquina, reja negra", col: "col-md-6" },
-                    { id: "autonomiaMaquina", shareKey: "autonomiaMaquina", label: "Autonomía y máquina", placeholder: "Ej: 6 hrs / Concentrador", col: "col-md-6" },
+                    { id: "referencia", shareKey: "referencia", label: "Referencia domicilio", placeholder: "Ej: Casa esquina, reja negra", col: "col-md-6", spellcheck: true },
+                    { id: "autonomiaMaquina", shareKey: "autonomiaMaquina", label: "Autonomía y máquina", placeholder: "Ej: 6 hrs / Concentrador", col: "col-md-6", spellcheck: true },
                     { id: "ejecutivo", shareKey: "ejecutivo", label: "Nombre Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
                     { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
                 ],
@@ -558,8 +558,8 @@
                 campos: [
                     { id: "nombre", shareKey: "nombre", label: "Nombre de quien llama", placeholder: "Ej: Juana Perez", col: "col-md-6" },
                     { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
-                    { id: "referencia", shareKey: "referencia", label: "Referencia domicilio", placeholder: "Ej: Casa esquina, reja negra", col: "col-md-6" },
-                    { id: "autonomiaMaquina", shareKey: "autonomiaMaquina", label: "Autonomía y máquina", placeholder: "Ej: Sin autonomía / Ventilador", col: "col-md-6" },
+                    { id: "referencia", shareKey: "referencia", label: "Referencia domicilio", placeholder: "Ej: Casa esquina, reja negra", col: "col-md-6", spellcheck: true },
+                    { id: "autonomiaMaquina", shareKey: "autonomiaMaquina", label: "Autonomía y máquina", placeholder: "Ej: Sin autonomía / Ventilador", col: "col-md-6", spellcheck: true },
                     { id: "ejecutivo", shareKey: "ejecutivo", label: "Nombre Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
                     { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
                 ],
@@ -571,8 +571,8 @@
                 campos: [
                     { id: "nombre", shareKey: "nombre", label: "Nombre de quien llama", placeholder: "Ej: Juana Perez", col: "col-md-6" },
                     { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
-                    { id: "estadoAutonomia", shareKey: "estadoAutonomia", label: "Con / Sin autonomía", placeholder: "Ej: Sin autonomía", col: "col-md-5" },
-                    { id: "detalleAsistencia", shareKey: "detalleAsistencia", label: "Tipo asistencia (combustible, gas, batería)", placeholder: "Ej: recarga de combustible", col: "col-md-7" },
+                    { id: "estadoAutonomia", shareKey: "estadoAutonomia", label: "Con / Sin autonomía", placeholder: "Ej: Sin autonomía", col: "col-md-5", spellcheck: true },
+                    { id: "detalleAsistencia", shareKey: "detalleAsistencia", label: "Tipo asistencia (combustible, gas, batería)", placeholder: "Ej: recarga de combustible", col: "col-md-7", spellcheck: true },
                     { id: "firma", shareKey: "ejecutivo", label: "Firma Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
                     { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
                 ],
@@ -676,7 +676,7 @@
                         options: CAUSALES_QUEJA,
                         col: "col-md-8"
                     },
-                    { id: "detalle", shareKey: "detalle", label: "Detalle / Antecedentes del caso (fecha, artefactos, fono)", placeholder: "Ej: Corte el 29/11 daña TV Samsung y refrigerador / Fono 912345678", col: "col-12" },
+                    { id: "detalle", shareKey: "detalle", label: "Detalle / Antecedentes del caso (fecha, artefactos, fono)", placeholder: "Ej: Corte el 29/11 daña TV Samsung y refrigerador / Fono 912345678", col: "col-12", spellcheck: true },
                     { id: "correo", shareKey: "correo", label: "Correo cliente (o indicar NO TIENE CORREO)", placeholder: "Ej: juanaperez@correo.cl / NO TIENE CORREO", col: "col-12" },
                     { id: "ejecutivo", shareKey: "ejecutivo", label: "Nombre y Apellido Ejecutivo", placeholder: "Ej: Juan Perez", col: "col-md-6", persist: true },
                     { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
@@ -697,7 +697,7 @@
                     { id: "nRegistro", shareKey: "nRegistro", label: "N° Registro Nuevo RR (para leer en Carta SEC)", placeholder: "Ej: 102999888", col: "col-md-4" },
                     { id: "solicitudOrigen", shareKey: "solicitudOrigen", label: "N° Solicitud Origen (Atendida)", placeholder: "Ej: 102938475", col: "col-md-4" },
                     { id: "causalOriginal", shareKey: "causalOriginal", label: "Misma Causal Original", placeholder: "Ej: 3348 Aumento Facturación / 3370 Artefactos", col: "col-md-4" },
-                    { id: "motivo", shareKey: "motivo", label: "Motivo de disconformidad con la respuesta", placeholder: "Ej: Cliente rechaza informe técnico y solicita reevaluación", col: "col-12" },
+                    { id: "motivo", shareKey: "motivo", label: "Motivo de disconformidad con la respuesta", placeholder: "Ej: Cliente rechaza informe técnico y solicita reevaluación", col: "col-12", spellcheck: true },
                     { id: "correo", shareKey: "correo", label: "Correo cliente (o indicar NO TIENE CORREO)", placeholder: "Ej: juanperez@correo.cl / NO TIENE CORREO", col: "col-12" },
                     { id: "ejecutivo", shareKey: "ejecutivo", label: "Nombre y Apellido Ejecutivo", placeholder: "Ej: Juana Perez", col: "col-md-6", persist: true },
                     { id: "idLlamado", shareKey: "idLlamado", label: "ID llamado", placeholder: "Ej: 987654321", col: "col-md-6" }
@@ -709,7 +709,7 @@
         const SECUNDARIAS = {
             sec_reconexiones: {
                 campos: [
-                    { id: "motivo", shareKey: "motivo", label: "Motivo", placeholder: "Ej: Reconexión pendiente > 24 hrs", col: "col-md-6" },
+                    { id: "motivo", shareKey: "motivo", label: "Motivo", placeholder: "Ej: Reconexión pendiente > 24 hrs", col: "col-md-6", spellcheck: true },
                     { id: "filialComuna", shareKey: "filialComuna", label: "Filial / Comuna", placeholder: "Ej: Chilquinta / Valparaíso", col: "col-md-6" },
                     { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juana Perez", col: "col-md-6" },
                     { id: "fono", shareKey: "fono", label: "Fono (y anexo si aplica)", placeholder: "Ej: 912345678 / Anexo 102", col: "col-md-6" },
@@ -728,7 +728,7 @@
             },
             sec_anular_fin: {
                 campos: [
-                    { id: "motivo", shareKey: "motivo", label: "Motivo", placeholder: "Ej: Solicita pago contado", col: "col-12" },
+                    { id: "motivo", shareKey: "motivo", label: "Motivo", placeholder: "Ej: Solicita pago contado", col: "col-12", spellcheck: true },
                     { id: "nc", shareKey: "nc", label: "NC (N° Cliente)", placeholder: "Ej: 1234567", col: "col-md-6" },
                     { id: "gi", shareKey: "gi", label: "GI", placeholder: "Ej: 45678912", col: "col-md-6" },
                     { id: "nombre", shareKey: "nombre", label: "Nombre cliente", placeholder: "Ej: Juan Perez", col: "col-md-6" },
@@ -749,7 +749,7 @@
             },
             sec_prioridad1: {
                 campos: [
-                    { id: "motivo", shareKey: "motivo", label: "Motivo", placeholder: "Ej: Electrodependiente sin autonomía / Riesgo", col: "col-12" },
+                    { id: "motivo", shareKey: "motivo", label: "Motivo", placeholder: "Ej: Electrodependiente sin autonomía / Riesgo", col: "col-12", spellcheck: true },
                     { id: "di", shareKey: "di", label: "DI", placeholder: "Ej: 78945612", col: "col-md-4" },
                     { id: "gi", shareKey: "gi", label: "GI", placeholder: "Ej: 45678912", col: "col-md-4" },
                     { id: "po", shareKey: "po", label: "PO (Power On)", placeholder: "Ej: 102938", col: "col-md-4" },
@@ -883,6 +883,7 @@
                 control.type = "text";
                 control.className = "form-control form-control-sm";
                 control.placeholder = campo.placeholder || "";
+                control.spellcheck = Boolean(campo.spellcheck);
 
                 let valorInicial = "";
                 if (Object.prototype.hasOwnProperty.call(datosSesion, key)) {
