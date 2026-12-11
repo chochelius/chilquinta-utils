@@ -1,4 +1,4 @@
-# Generador de Glosas OSF (`v1.8.1`)
+# Generador de Glosas OSF (`v1.8.2`)
 
 Herramienta web autocontenida desarrollada en **HTML5, Bootstrap 5 y JavaScript puro** para estandarizar, validar y agilizar la redacción de glosas operativas en **OpenSmartFlex (OSF)** para el Contact Center de Chilquinta y empresas filiales (*Litoral, LuzLinares, LuzParral y Energía de Casablanca*).
 
@@ -10,11 +10,11 @@ Funciona de manera **100 % local (`file://`)**, sin necesidad de servidor, backe
 
 * **Salida estandarizada en mayúsculas:** Conversión automática mediante `.toLocaleUpperCase("es-CL")` tanto al digitar en los campos como al editar manualmente el área de texto o copiar al portapapeles.
 * **Buscador rápido en tiempo real:** Filtro instantáneo por palabra clave, causal o tipo de trámite sobre todo el catálogo de glosas.
-* **Persistencia inteligente en sesión (`datosSesion`):** Al cambiar entre distintos tipos de glosa sin presionar *Limpiar datos*, se conservan automáticamente los datos compartidos de la llamada (Nombre, RUT, Teléfono, ID de llamado, Correo, N° GI, Referencia, etc.).
+* **Persistencia inteligente en sesión (`datosSesion`):** Al cambiar entre distintos tipos de glosa sin presionar *Limpiar datos*, se conservan automáticamente los datos compartidos de la llamada (Nombre, RUT, Teléfono, ID de llamado, Correo, N° GI, N° DI, Referencia, etc.).
 * **Firma del ejecutivo persistente (`localStorage`):** El nombre o firma del ejecutivo queda guardado localmente en el navegador y se mantiene incluso después de limpiar el formulario entre llamadas.
 * **Autoformato de RUT chileno:** Formateo automático con puntos y guion verificador (`12.345.678-9`) en tiempo real.
 * **Corrector ortográfico selectivo:** Revisión ortográfica nativa (`spellcheck`) activada exclusivamente en campos descriptivos y desactivada en nombres propios, correos, RUT, identificadores numéricos y vista previa.
-* **Fichas secundarias de derivación:** Generación automática bajo separador (`----------------------------------`) para **Reconexiones**, **Anular Financiación** y **Prioridades 1**, sincronizando campos comunes para evitar doble digitación.
+* **Redundancia de contacto y trazabilidad dual:** Las glosas con salida dual (OSF + ficha de derivación por Teams/correo bajo `----------------------------------`) incluyen datos completos de identificación y contactabilidad en ambas secciones para que cada área opere de forma autosuficiente.
 * **Scripts de lectura obligatoria integrados:**
   * **Carta SEC:** Despliegue automático en Reclamos por Cargos, Quejas y Recursos de Reposición con interpolación del N° de registro y plazos normativos.
   * **Carta Electro (`Anexo 03-1`):** Despliegue automático en trámites de pacientes electrodependientes con sincronización en vivo de Solicitante, N° Solicitud, N° Cliente, Dirección, Comuna y Empresa Distribuidora, más copiado directo del script.
@@ -25,22 +25,22 @@ Funciona de manera **100 % local (`file://`)**, sin necesidad de servidor, backe
 
 1. **Gestión de Interacción (GI):**
    * GI Estándar (Atención General)
-   * GI Abierta al Back Office (BO) — Genérica
+   * GI Abierta al Back Office (BO) — Genérica (con `RUT` y `N° GI` opcionales)
    * Emisión de Cupones de Pago (Parcial, 3er Saldo, Saldo Total, Saldo Anterior, Cuota Convenio)
-   * Ingreso de Lectura Aportada (PELAP)
+   * Ingreso de Lectura Aportada (PELAP, con fono opcional)
    * Ingreso de Financiación / Convenio de Deuda (Plan 25 / Plan 138) y Anulación de Financiación
    * Reconexiones por Pago Vencidas (`>24 hrs`)
-   * Cambio de Dirección, Titular y Trámites Administrativos
-   * Protocolo completo de Pacientes Electrodependientes (Registro provisorio 30 días, Emergencia, Fallecido, Cambio de Domicilio, Alta Médica)
+   * Cambio de Dirección, Titular, Regularización de Retiros y Trámites Administrativos (con plazo web de 48 hrs)
+   * Protocolo completo de Pacientes Electrodependientes (Registro provisorio 30 días, Emergencia / Agilización, Fallecido, Cambio de Domicilio, Alta Médica)
    * Desconexión Programada en Alta Tensión (AT — Paso 1 y Paso 2)
-   * Regularización de Pago No Abonado (`>72 hrs`) y Pago Erróneo
+   * Regularización de Pago No Abonado (`>72 hrs`) y Pago Erróneo (NC incorrecto / NC correcto)
 2. **Daño Individual (DI / Emergencias):**
    * Daño Individual Estándar (con selector `NIS REF`, descripción opcional de la falla y dropdown de cobros AT/BT)
    * Emergencia Crítica / Escalamiento Prioridad 1 (vinculada a ficha secundaria Power On)
    * DI Electrodependiente Sin Asistencia (Causal 184), Con Asistencia (Causales 184 + 3769) y Recarga de Combustible/Gas/Batería
 3. **Reclamos, Quejas y Recurso de Reposición (SEC):**
    * Reclamos por Cargos: Error de Lectura (`3502`), Estimación de Lectura (`3503`), Aumento Facturación / Cobro Excesivo (`3348`, `3500`, `3349`, `3619`, `3347`)
-   * Registro de Quejas (Artefactos dañados, cortes reiterados, plazos de empalme, calidad de atención, pago no abonado conectado `3410`)
+   * Registro de Quejas (Artefactos dañados `3370`, cortes reiterados, pérdida de alimentos `3371`, plazos de empalme `3508`, calidad de atención, pago no abonado conectado `3410`)
    * Recurso de Reposición (RR — Segunda Instancia)
 
 ---
@@ -60,6 +60,11 @@ Funciona de manera **100 % local (`file://`)**, sin necesidad de servidor, backe
 
 ## Historial de versiones (Changelog)
 
+* **`v1.8.2`**
+  * **Redundancia en derivaciones duales:** Incorporación de `NOMBRE` y `FONO` en la glosa principal de *Reconexiones (>24 hrs)*, `FONO` en *Ingreso de Financiación* y trazabilidad de `EJECUTIVO` e `ID` en la ficha secundaria *Anular Financiación*.
+  * **Estándar de contactabilidad en Trámites, Pagos y Reclamos SEC:** Incorporación de `FONO` en todos los reclamos por cargos, quejas (junto a `N° DI`) y recurso de reposición; datos completos de solicitante (`NOMBRE`, `RUT`, `FONO`, `CORREO`, `GI` y plazo web de 48 hrs) en *Trámites Administrativos* y *Regularización de Retiros*; campos opcionales `RUT` y `N° GI` en *BO Genérica* y `FONO` opcional en *Lectura Aportada (PELAP)*.
+  * **Pago Erróneo y Estimación de Lectura:** Separación de campos `NC Incorrecto` y `NC Correcto` en *Pago Erróneo*, e incorporación de la opción `CLIENTE INDICA QUE NO PASÓ LECTOR` en *Estimación de Lectura (3503)*.
+  * **Emergencias Electrodependientes y Prioridad 1:** Incorporación de `FONO` y `NC` opcional en *Emergencia ED (GI Abierta)* y salida explícita `NO TIENE CORREO` cuando el correo queda vacío en *Prioridades 1*.
 * **`v1.8.1`**
   * Incorporación del campo **Descripción / Detalle de la falla (opcional)** en *Daño Individual Estándar* y *Prioridad 1* (se intercala antes del cobro solo cuando contiene texto).
 * **`v1.8`**
